@@ -1,31 +1,27 @@
 package com.westminster.class_practice.demo.productapi;
 
+import java.time.LocalDate;
+import java.time.Period;
+
 public class Person {
   private int id;
   private String name;
-  private String birthdate;
+  private LocalDate birthdate;
 
 
-  public Person(int id, String name, String birthdate ){
+  public Person(int id, String name, LocalDate birthdate ){
     this.id = id;
     this.name = name;
     this.birthdate = birthdate;
   }
 
-  public int getId() {
-    return id;
-  }
-
-  public String getName() {
-    return name;
-  }
-
-  public String getBirthdate(){
-    return birthdate;
-  }
 
 
-  public int getAge() {
-    return 2026 - Integer.parseInt(birthdate);
+
+  String calculateAge() {
+    LocalDate now = LocalDate.now();
+    Period period = Period.between(birthdate, now);
+    int years = period.getYears();
+    return String.join(" ", "Person born in", this.birthdate.toString(), "is", String.valueOf(years), "old today");
   }
 }

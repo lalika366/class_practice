@@ -1,4 +1,6 @@
 package com.westminster.class_practice.demo.productapi;
 
-public class Discountable {
+public interface Discountable {
+    void applyDiscount(double rate);
+    double getDiscountedPrice();
 }

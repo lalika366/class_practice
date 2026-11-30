@@ -19,14 +19,15 @@ public class HelloController {
 
     }
 
-    @GetMapping("/getperson")
-    public int getPerson() {
-        Person person = new Person(
-                1,
-                "Mony",
-                "2004");
+    @GetMapping("/")
+    public String hello() {
+        return "Hello World";
+    }
 
-        return  person.getAge();
+    @GetMapping("/getperson")
+    public String personAge(@RequestParam int year, @RequestParam int month, @RequestParam int day) {
+        Person person = new Person(123, "mony", LocalDate.of(year, month, day));
+        return person.calculateAge();
     }
 
 }

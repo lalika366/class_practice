@@ -1,4 +1,13 @@
 package com.westminster.class_practice.demo.productapi;
 
-public class SuccessResponse {
+import java.time.LocalDateTime;
+
+public record SuccessResponse(
+        String message,
+        int status,
+        LocalDateTime timestamp
+) {
+    public SuccessResponse(String message, int status) {
+        this(message, status, LocalDateTime.now());
+    }
 }

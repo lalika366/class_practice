@@ -8,19 +8,18 @@ public class Product {
     private String name;
     private int qty;
     private boolean inStock;
-    private double price;
+    private double unitPrice;
 
     private static int instanceCount = 0;
 
 
-
-    public Product(int id, String name, int qty, boolean inStock, double price){
+    public Product(int id, String name, int qty, boolean inStock, double unitPrice){
         instanceCount++;
         this.id = id;
         this.name = name;
         this.qty = qty;
         this.inStock = inStock;
-        this.price = price;
+        this.unitPrice = unitPrice;
     }
 
     @JsonCreator
@@ -29,7 +28,7 @@ public class Product {
     }
 
     public double calculateTotal() {
-        return this.qty * this.price;
+        return this.qty * this.unitPrice;
     }
 
 
@@ -49,8 +48,8 @@ public class Product {
         return this.inStock;
     }
 
-    public double getPrice() {
-        return this.price;
+    public double getUnitPrice() {
+        return this.unitPrice;
     }
 
     public void setId(int id) {
@@ -69,8 +68,8 @@ public class Product {
         this.inStock = inStock;
     }
 
-    public void setPrice(double price) {
-        this.price = price;
+    public void setUnitPrice(double unitPrice) {
+        this.unitPrice = unitPrice;
     }
 
     public static int getInstanceCount() {
@@ -81,8 +80,6 @@ public class Product {
         return "order fulfilled";
     }
 
-    public String getSummary() {
-        return name + " — £" + price;
-    }
+    public abstract String getSummary();
 
 }
