@@ -2,18 +2,17 @@ package com.westminster.class_practice.demo.productapi;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 
-
 public class Product {
     private int id;
     private String name;
     private int qty;
     private boolean inStock;
-    private double unitPrice;
+    private Double unitPrice;
 
     private static int instanceCount = 0;
 
 
-    public Product(int id, String name, int qty, boolean inStock, double unitPrice){
+    public Product(int id, String name, int qty, boolean inStock, Double unitPrice){
         instanceCount++;
         this.id = id;
         this.name = name;
@@ -27,7 +26,7 @@ public class Product {
         this(0, null, 0, false, 0.0);
     }
 
-    public double calculateTotal() {
+    public Double calculateTotal() {
         return this.qty * this.unitPrice;
     }
 
@@ -48,7 +47,7 @@ public class Product {
         return this.inStock;
     }
 
-    public double getUnitPrice() {
+    public Double getUnitPrice() {
         return this.unitPrice;
     }
 
@@ -68,7 +67,7 @@ public class Product {
         this.inStock = inStock;
     }
 
-    public void setUnitPrice(double unitPrice) {
+    public void setUnitPrice(Double unitPrice) {
         this.unitPrice = unitPrice;
     }
 

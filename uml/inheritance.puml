@@ -4,23 +4,23 @@ class Product {
 - name : String
 - qty : int
 - inStock : boolean
-- price : double
+- price : Double
 + calculateTotal() : double
 + getName() : String
-+ getPrice() : double
++ getPrice() : Double
 
 }
 class DigitalProduct {
 - downloadUrl : String
-- fileSizeMB : double
+- fileSizeMB : Double
 + getDownloadUrl() : String
-+ getFileSizeMB() : double
++ getFileSizeMB() : Double
 }
 class PhysicalProduct {
-- weightKg : double
+- weightKg : Double
 - dimensions : String
 
-+ getWeightKg() : double
++ getWeightKg() : Double
 + getDimensions() : String
 }
 Product <|-- DigitalProduct

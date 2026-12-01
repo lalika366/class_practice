@@ -51,6 +51,18 @@ public class Productcontroller{
         return productService.addProduct(productRequest);
     }
 
+    @PatchMapping("/{id}")
+    public ResponseEntity<Product> update(
+            @PathVariable int id,
+            @RequestBody UpdateProductRequest request
+    ) {
+        return ResponseEntity.ok(
+                productService.update(id, request)
+        );
+    }
+
+
+
 //    @GetMapping("/all-single")
 //    public Map<String, Object> allSingleInstance() {
 //        List<Product> productList = new ArrayList<>();
