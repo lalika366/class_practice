@@ -2,8 +2,8 @@ package com.westminster.class_practice.demo.productapi;
 
 public class DigitalProduct extends Product implements Discountable {
     private String downloadUrl;
-    private double fileSizeMB;
-    private double discountedPrice;
+//    private double fileSizeMB;
+//    private double discountedPrice;
     private Double fileSizeMB;
     private Double discountedPrice;
 

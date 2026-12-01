@@ -2,7 +2,7 @@ package com.westminster.class_practice.demo.productapi;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 
-public class Product {
+public abstract class Product {
     private int id;
     private String name;
     private int qty;

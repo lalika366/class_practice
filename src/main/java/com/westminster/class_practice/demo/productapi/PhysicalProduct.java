@@ -1,6 +1,6 @@
 package com.westminster.class_practice.demo.productapi;
 
-public class PhysicalProduct extends Product {
+public class PhysicalProduct extends Product implements Discountable {
 
     private Double weightKg;
     private String dimensions;
